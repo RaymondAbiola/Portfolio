@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     "Uniswap v4 Hooks",
     "Uniswap Hook Incubator",
     "UHI-10",
+    "UHI-11",
     "MEV Protection",
     "DeFi",
     "Web3",

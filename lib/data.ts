@@ -30,16 +30,15 @@ export const profile = {
 // Spell out the exact prize-track name in `placement` whenever you want it named.
 // ---------------------------------------------------------------------------
 export const award = {
-  placement: "Track Winner",
-  event: "Uniswap Hook Incubator — Cohort 10",
-  eventShort: "UHI-10 Hookathon",
+  placement: "Theme Track Winner",
+  event: "Uniswap Hook Incubator, UHI-11",
+  eventShort: "UHI-11 Hookathon",
   org: "Atrium Academy · Uniswap Foundation",
-  theme:
-    "The Fair Flow Frontier — MEV protection and sustainable low-fee liquidity on Uniswap v4",
-  period: "Sep 2026",
-  projectSlug: "impact-rebated-fees",
-  projectName: "Impact Rebated Fees",
-  url: "https://impact-rebated-fees.vercel.app/",
+  theme: "Active Management and Curated Liquidity",
+  period: "Dec 2026",
+  projectSlug: "charter",
+  projectName: "Charter",
+  url: "https://charter-lease.vercel.app/",
 } as const;
 
 export const about = {
@@ -48,7 +47,7 @@ export const about = {
     { value: "4+", label: "Years in blockchain" },
     { value: "2+", label: "Years building dApps & contracts" },
     { value: "12+", label: "Smart-contract projects" },
-    { value: "UHI-10", label: "Hookathon track winner" },
+    { value: "2", label: "UHI hookathon track wins (UHI-10, UHI-11)" },
   ],
   specialties: [
     "DeFi protocols",
@@ -65,7 +64,8 @@ export const about = {
   paragraphs: [
     "I'm a Solidity developer with hands-on experience building smart contracts and full-fledged EVM-based systems using tools like Hardhat, Foundry, OpenZeppelin, and TypeScript.",
     "Over time, I've designed and developed several blockchain projects that reflect both technical depth and real-world logic. What sets me apart is not just technical ability, but an engineer's mindset: I break problems into smart, testable units and build with maintainability and clarity in mind. I also reason deeply about protocol design, user safety, and gas efficiency.",
-    "Most recently I won a prize track at the Uniswap Hook Incubator (UHI-10), the Uniswap Foundation’s hook-development cohort run with Atrium Academy, for Impact Rebated Fees — a v4 hook that prices MEV after the fact instead of trying to predict it. I replayed 26,209 real mainnet swaps to choose its parameters, landing on settings that lift LP revenue by 32.7% while costing an ordinary trader 0.71 bps. It is the clearest example of how I like to work: pick the mechanism the evidence supports, not the one that demos well.",
+    "Most recently I won the theme track prize at the UHI-11 Hookathon, themed Active Management and Curated Liquidity, with Charter: a Uniswap v4 hook where managers rent depositors’ liquidity, post a bond, and owe depositors what the capital would have earned passively, plus rent.",
+    "Before that I won a prize track at the Uniswap Hook Incubator (UHI-10), the Uniswap Foundation’s hook-development cohort run with Atrium Academy, for Impact Rebated Fees — a v4 hook that prices MEV after the fact instead of trying to predict it. I replayed 26,209 real mainnet swaps to choose its parameters, landing on settings that lift LP revenue by 32.7% while costing an ordinary trader 0.71 bps. It is the clearest example of how I like to work: pick the mechanism the evidence supports, not the one that demos well.",
     "My journey began on the non-technical side, four years in the blockchain space, including a community role on the youves DeFi protocol where I tested pre-release smart contracts on the Tezos ecosystem. That exposure to real protocol mechanics is what pulled me into engineering, and for the past two years I've focused entirely on building.",
     "I'm now looking to bring that mindset to a serious blockchain team, one that values thoughtful engineering, curiosity, and clean architecture. Let's build something great.",
   ],
@@ -156,6 +156,21 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  {
+    role: "Hook Developer: Charter",
+    org: "Uniswap Hook Incubator (UHI-11)",
+    type: "Hookathon · Solo build",
+    period: "Nov 2026 — Dec 2026",
+    location: "Remote",
+    url: "https://charter-lease.vercel.app/",
+    award: "Theme Track Winner · UHI-11 Hookathon",
+    bullets: [
+      "Won the theme track prize at the UHI-11 Hookathon, themed “Active Management and Curated Liquidity.”",
+      "Designed and shipped a Uniswap v4 hook that turns active liquidity management into a lease: managers bid rent, post a bond, and owe depositors the passive return whatever the market does. The hook checks every lease inside every swap.",
+      "Replayed four real mainnet vaults block by block through Charter’s rules. Three had left depositors 12 to 14 points behind a passive LP; as Charter leases, depositors would have matched passive, paid for by the managers’ bonds.",
+      "Stack: Solidity, Foundry (142 tests, 5 invariants, 98.7% line coverage), Uniswap v4, Python analysis, Next.js + viem, live and verified on Unichain Sepolia.",
+    ],
+  },
   {
     role: "Hook Developer — Impact Rebated Fees",
     org: "Uniswap Hook Incubator (UHI-10)",
@@ -303,6 +318,63 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "charter",
+    name: "Charter",
+    tagline: "A Uniswap v4 hook where managers rent your liquidity",
+    category: "Uniswap v4 · Active Liquidity",
+    year: "2026",
+    featured: true,
+    award: "Theme Track Winner · UHI-11 Hookathon",
+    image: "/charter.jpg",
+    accent: "amber",
+    summary:
+      "A Uniswap v4 hook that turns active liquidity management into a lease. Managers bid rent and post a bond to run a slice of depositor capital, and owe depositors what it would have earned passively, plus the rent. Won the theme track prize at the UHI-11 Hookathon. Live on Unichain Sepolia.",
+    overview: [
+      "In a managed liquidity vault, a manager picks the price range and depositors carry the risk. I measured four real mainnet vaults over about a year and a half each: in three of them, depositors ended 12.7 to 14.4 points behind someone who had simply provided full-range liquidity in the same pool.",
+      "Charter moves that risk to the manager. Depositor capital sits in a real full-range position by default. A manager who wants to run some of it bids rent, posts a bond and places that slice in any range they like. Whatever the market does, they owe back what the capital would have earned had it stayed passive, plus the rent. They keep everything above that.",
+      "The hook checks every lease in every swap. If a manager can still pay what they owe, the lease keeps running. If not, it is closed inside that same swap, the bond covers the gap, and depositors get the passive result plus rent.",
+      "Rent is set by competition, not by governance. Up to four leases run at once, and anyone can take one over by bidding more total rent and posting a new bond, after a five-minute delay.",
+      "The idea of auctioning the right to manage a pool comes from the auction-managed AMM paper (Adams, Moallemi, Reynolds and Robinson, 2024), which leaves concentrated liquidity for future work. Charter’s answer is to fix what depositors are owed, so it never has to measure how skilled a manager is.",
+    ],
+    highlights: [
+      "Theme track winner at the UHI-11 Hookathon, themed “Active Management and Curated Liquidity.”",
+      "Replayed four real mainnet vaults as Charter leases. Across all 24 cases tested, no depositor capital was left uncovered; the replay models the hook’s rules rather than running it.",
+      "Checking every block is what makes a 5% bond enough: checked once a day instead, the same leases would have left up to 2.65% uncovered.",
+      "Settlement values are clamped to the block’s opening price, so pushing the price within a block cannot force a lease closed.",
+      "Four security reviews (one by a peer, three internal), with every finding, its fix or stated limit, and its test published in the repository. It has not had a paid audit.",
+    ],
+    features: [
+      "ERC-20 vault shares over a passive full-range position, with withdrawals that recall leased capital when needed",
+      "Up to four concurrent leases, each with its own range, rent rate and bond",
+      "Outbid auction with a five-minute takeover delay",
+      "Liquidation inside an ordinary swap, with no keeper needed",
+      "Per-unit accumulator for the fees leased capital would have earned at full range",
+      "Next.js app that reads and writes the live contracts, with a lease board and a logbook of every event",
+    ],
+    stack: [
+      "Solidity",
+      "Uniswap v4 (core + periphery)",
+      "Foundry (invariant + fuzz)",
+      "OpenZeppelin uniswap-hooks",
+      "Python (offline analysis)",
+      "Next.js 16",
+      "viem",
+      "Unichain Sepolia",
+    ],
+    meta: [
+      { label: "Tests", value: "142 · 98.7% cov" },
+      { label: "Vaults replayed", value: "4 mainnet" },
+      { label: "Minimum bond", value: "5%" },
+      { label: "Security reviews", value: "4 · unaudited" },
+    ],
+    links: {
+      github: "https://github.com/RaymondAbiola/charter",
+      demo: "https://charter-lease.vercel.app/",
+      explorer:
+        "https://sepolia.uniscan.xyz/address/0x705e45579705A7E47e274B9255039Fb6189de0C0",
+    },
+  },
   {
     slug: "impact-rebated-fees",
     name: "Impact Rebated Fees",
